@@ -33,15 +33,15 @@ function reconcile(
   deletedIds: string[] | undefined
 ): { assignments: ClassAssignment[]; deletedIds: string[] } {
   const deleted = new Set(deletedIds ?? []);
-  const list = stored ? [...stored] : [...CLASS_ASSIGNMENTS];
+  const list = stored ? [...stored] : [];
   const have = new Set(list.map((a) => a.id));
 
+  // Always pull in seed assignments (from the master sheet) that the user's
+  // device doesn't have yet and that an admin hasn't explicitly removed.
   for (const seed of CLASS_ASSIGNMENTS) {
     if (deleted.has(seed.id) || have.has(seed.id)) continue;
-    if (!stored) {
-      list.push(seed);
-      have.add(seed.id);
-    }
+    list.push(seed);
+    have.add(seed.id);
   }
 
   return {
@@ -130,7 +130,7 @@ export const useClassAssignments = create<ClassAssignmentsState>()(
       },
     }),
     {
-      name: "ceng_class_assignments_v1",
+      name: "ceng_class_assignments_v2",
       partialize: (s) => ({
         assignments: s.assignments,
         deletedIds: s.deletedIds,

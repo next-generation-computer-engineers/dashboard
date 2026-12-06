@@ -17,7 +17,15 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { useMembers } from "@/lib/members/MembersProvider";
-import { getClass } from "@/data/seed";
+import { assignmentsForMember } from "@/lib/classes/access";
+import { useSessions } from "@/lib/sessions/SessionsProvider";
+import {
+  classMeetsOn,
+  formatTimeRange,
+  isSessionCurrentOrUpcoming,
+  meetingTimes,
+  nextMeetingDay,
+} from "@/lib/classes/schedule";
 import { useClassAssignments } from "@/lib/classes/assignmentsStore";
 import { displayName } from "@/lib/permissions";
 import { PageHeader, SectionLabel } from "@/components/ui/PageHeader";
@@ -33,17 +41,13 @@ import { useTeamsStore } from "@/lib/teams/store";
 import { useJoinRequests } from "@/lib/teams/joinRequests";
 import { teamIdsForMember } from "@/lib/teams/membership";
 import { leadTeamsFor } from "@/lib/teams/permissions";
-import {
-  googleCalendarUrlForClass,
-  isTeamEventOnDay,
-  nextClassOccurrence,
-  todayDayName,
-} from "@/lib/calendar";
-import type { ClassEntity } from "@/types";
+import { googleCalendarUrlForClass, isTeamEventOnDay } from "@/lib/calendar";
+import type { ClassEntity, Session } from "@/types";
 
 export default function DashboardPage() {
   const { member } = useAuth();
   const { getById, adminPatchMember } = useMembers();
+  const { classes, sessions } = useSessions();
   const allEvents = useTeamEvents((s) => s.events);
   const teams = useTeamsStore((s) => s.teams);
   const addMember = useTeamsStore((s) => s.addMember);
@@ -116,17 +120,34 @@ export default function DashboardPage() {
     displayName(member).split(" ")[0] ||
     "there";
   const today = new Date();
-  const dayName = todayDayName(today);
 
-  const myAssignments = allAssignments.filter((a) => a.memberId === member.id);
-  const todaysClasses = myAssignments
-    .map((a) => ({ assignment: a, cls: getClass(a.classId) }))
-    .filter(
-      (x): x is { assignment: (typeof myAssignments)[number]; cls: ClassEntity } =>
-        Boolean(x.cls && x.cls.dayOfWeek === dayName && x.cls.status === "active")
-    );
+  // Only the classes this volunteer is assigned to, in sessions that haven't ended.
+  const myAssignments = assignmentsForMember(
+    member,
+    allAssignments,
+    classes
+  ).filter((a) => a.status !== "absent");
+  const sessionById = new Map(sessions.map((x) => [x.id, x]));
+  const myClasses = myAssignments
+    .map((assignment) => {
+      const cls = classes.find((c) => c.id === assignment.classId);
+      if (!cls || cls.status !== "active") return null;
+      const session = sessionById.get(cls.sessionId);
+      if (!isSessionCurrentOrUpcoming(session, today)) return null;
+      const next = nextMeetingDay(cls, session, today);
+      if (!next) return null;
+      return {
+        assignment,
+        cls,
+        session,
+        next,
+        isToday: classMeetsOn(cls, session, today),
+      };
+    })
+    .filter((x): x is NonNullable<typeof x> => x !== null)
+    .sort((a, b) => a.next.getTime() - b.next.getTime());
 
-  const hasSchedule = todaysClasses.length > 0 || todaysMeetings.length > 0;
+  const hasMeetings = todaysMeetings.length > 0;
   const hoursUrl = member.volunteerHoursUrl?.trim();
 
   return (
@@ -198,11 +219,12 @@ export default function DashboardPage() {
         )}
 
         <section>
-          <SectionLabel>Your classes and meetings today</SectionLabel>
-          {!hasSchedule ? (
+          <SectionLabel>Your classes</SectionLabel>
+          {myClasses.length === 0 ? (
             <GlassCard className="py-8 text-center">
               <p className="text-sm text-secondary">
-                Nothing scheduled today.
+                You’re not assigned to an upcoming class yet. Once staffing is
+                set, your class will show up here.
               </p>
               <div className="mt-3 flex flex-wrap justify-center gap-3 text-sm">
                 <Link
@@ -211,29 +233,34 @@ export default function DashboardPage() {
                 >
                   All meetings
                 </Link>
-                <Link
-                  href="/classes"
-                  className="text-secondary underline underline-offset-2"
-                >
-                  My classes
-                </Link>
               </div>
             </GlassCard>
           ) : (
             <div className="flex flex-col gap-3">
-              {todaysClasses.map(({ cls, assignment }) => (
-                <TodayClassCard
+              {myClasses.map(({ cls, assignment, session, next, isToday }) => (
+                <ClassCard
                   key={cls.id}
                   cls={cls}
+                  session={session}
                   role={assignment.classRole}
+                  next={next}
+                  isToday={isToday}
                 />
-              ))}
-              {todaysMeetings.map((event) => (
-                <TeamEventCard key={event.id} event={event} />
               ))}
             </div>
           )}
         </section>
+
+        {hasMeetings && (
+          <section>
+            <SectionLabel>Meetings today</SectionLabel>
+            <div className="flex flex-col gap-3">
+              {todaysMeetings.map((event) => (
+                <TeamEventCard key={event.id} event={event} />
+              ))}
+            </div>
+          </section>
+        )}
 
         <section>
           <SectionLabel>Log volunteer hours</SectionLabel>
@@ -331,79 +358,87 @@ export default function DashboardPage() {
   );
 }
 
-function TodayClassCard({
+function ClassCard({
   cls,
+  session,
   role,
+  next,
+  isToday,
 }: {
   cls: ClassEntity;
+  session: Session | undefined;
   role: string;
+  next: Date;
+  isToday: boolean;
 }) {
-  const start = nextClassOccurrence(cls.dayOfWeek, 10, 0);
-  const end = new Date(start.getTime() + 90 * 60 * 1000);
+  const { start, end } = meetingTimes(cls, next);
+  const daily = /^daily$/i.test(cls.dayOfWeek);
   const gcal = googleCalendarUrlForClass({
     title: `CENG ${cls.name} (${cls.sessionLabel})`,
-    description: `Attendance: ${cls.attendanceSheetUrl}\nCurriculum: ${cls.curriculumFolderUrl}`,
+    description: [
+      cls.attendanceSheetUrl && `Attendance: ${cls.attendanceSheetUrl}`,
+      cls.curriculumFolderUrl && `Curriculum: ${cls.curriculumFolderUrl}`,
+    ]
+      .filter(Boolean)
+      .join("\n"),
     zoomLink: cls.zoomLink,
     startsAt: start.toISOString(),
     endsAt: end.toISOString(),
-    recurringUntil: "2026-11-21",
+    recurringUntil: session?.endDate,
+    freq: daily ? "DAILY" : "WEEKLY",
   });
+  const time = formatTimeRange(cls);
+  const linkBtn =
+    "inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] px-3 text-sm hover:bg-[var(--surface-hover)]";
 
   return (
     <GlassCard>
       <p className="text-xs text-tertiary">
-        {cls.sessionLabel} · {cls.dayOfWeek}
+        {cls.sessionLabel} · {cls.dayOfWeek === "Daily" ? "Daily" : `${cls.dayOfWeek}s`}
+        {time ? ` · ${time}` : ""}
       </p>
       <h2 className="mt-1 text-lg font-medium">{cls.name}</h2>
-      <p className="mt-1 text-xs capitalize text-tertiary">
-        Your role · {role.replace(/_/g, " ")}
+      <p className="mt-1 text-xs text-tertiary">
+        <span className="capitalize">Your role · {role.replace(/_/g, " ")}</span>
+        {" · "}
+        {isToday ? (
+          <span className="font-medium text-[var(--text-primary)]">Class today</span>
+        ) : (
+          <>Next class {format(next, "EEE, MMM d")}</>
+        )}
       </p>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <a
-          href={cls.zoomLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--accent)] px-3 text-sm font-medium text-[var(--text-inverse)] hover:opacity-90"
-        >
-          <Video className="h-3.5 w-3.5" />
-          Join Zoom
-        </a>
-        {cls.whatsappUrl && (
+        {cls.zoomLink && (
           <a
-            href={cls.whatsappUrl}
+            href={cls.zoomLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] px-3 text-sm hover:bg-[var(--surface-hover)]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--accent)] px-3 text-sm font-medium text-[var(--text-inverse)] hover:opacity-90"
           >
+            <Video className="h-3.5 w-3.5" />
+            Join Zoom
+          </a>
+        )}
+        {cls.whatsappUrl && (
+          <a href={cls.whatsappUrl} target="_blank" rel="noopener noreferrer" className={linkBtn}>
             <MessageCircle className="h-3.5 w-3.5" />
             WhatsApp
           </a>
         )}
-        <a
-          href={cls.attendanceSheetUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] px-3 text-sm hover:bg-[var(--surface-hover)]"
-        >
-          <ClipboardList className="h-3.5 w-3.5" />
-          Attendance
-        </a>
-        <a
-          href={cls.curriculumFolderUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] px-3 text-sm hover:bg-[var(--surface-hover)]"
-        >
-          <FolderOpen className="h-3.5 w-3.5" />
-          Curriculum
-        </a>
-        <a
-          href={gcal}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] px-3 text-sm hover:bg-[var(--surface-hover)]"
-        >
+        {cls.attendanceSheetUrl && (
+          <a href={cls.attendanceSheetUrl} target="_blank" rel="noopener noreferrer" className={linkBtn}>
+            <ClipboardList className="h-3.5 w-3.5" />
+            Attendance
+          </a>
+        )}
+        {cls.curriculumFolderUrl && (
+          <a href={cls.curriculumFolderUrl} target="_blank" rel="noopener noreferrer" className={linkBtn}>
+            <FolderOpen className="h-3.5 w-3.5" />
+            Curriculum
+          </a>
+        )}
+        <a href={gcal} target="_blank" rel="noopener noreferrer" className={linkBtn}>
           <CalendarPlus className="h-3.5 w-3.5" />
           Google Calendar
         </a>
@@ -411,7 +446,7 @@ function TodayClassCard({
           href={`/classes/${cls.id}`}
           className="inline-flex h-9 items-center gap-1 px-2 text-sm text-secondary hover:text-[var(--text-primary)]"
         >
-          Class screen <ExternalLink className="h-3 w-3" />
+          Class page <ExternalLink className="h-3 w-3" />
         </Link>
       </div>
     </GlassCard>

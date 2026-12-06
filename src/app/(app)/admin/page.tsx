@@ -19,7 +19,7 @@ import { useAuth } from "@/lib/auth/AuthProvider";
 import { useMembers } from "@/lib/members/MembersProvider";
 import { hasPermission, ALL_ROLES, displayName } from "@/lib/permissions";
 import {
-  CLASSES,
+  ALL_CLASSES,
   TEAMS,
 } from "@/data/seed";
 import { useClassAssignments } from "@/lib/classes/assignmentsStore";
@@ -90,14 +90,14 @@ export default function AdminPage() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
-  const [assignClassId, setAssignClassId] = useState(CLASSES[0]?.id ?? "");
+  const [assignClassId, setAssignClassId] = useState(ALL_CLASSES[0]?.id ?? "");
   const [assignRole, setAssignRole] = useState<ClassRoleKey>("mentor");
   const [staffAddMemberId, setStaffAddMemberId] = useState("");
   const [staffAddRole, setStaffAddRole] = useState<ClassRoleKey>("mentor");
   const [staffClassId, setStaffClassId] = useState<string | null>(null);
 
   const staffingGaps = useMemo(() => {
-    return CLASSES.map((cls) => {
+    return ALL_CLASSES.map((cls) => {
       const team = allAssignments.filter((a) => a.classId === cls.id);
       const hasLead = team.some(
         (t) => t.classRole === "lead_teacher" && t.status === "confirmed"
@@ -295,7 +295,7 @@ export default function AdminPage() {
           {[
             { label: "Active members", value: active.length },
             { label: "Pending approval", value: pending.length },
-            { label: "Classes this session", value: CLASSES.length },
+            { label: "Classes this session", value: ALL_CLASSES.length },
             { label: "Staffing gaps", value: staffingGaps.length },
           ].map((stat) => (
             <GlassCard key={stat.label} className="!p-5">
@@ -577,7 +577,7 @@ export default function AdminPage() {
                       {allAssignments
                         .filter((a) => a.memberId === selected.id)
                         .map((a) => {
-                          const cls = CLASSES.find((c) => c.id === a.classId);
+                          const cls = ALL_CLASSES.find((c) => c.id === a.classId);
                           return (
                             <div
                               key={a.id}
@@ -612,7 +612,7 @@ export default function AdminPage() {
                         onChange={(e) => setAssignClassId(e.target.value)}
                         className="input-field appearance-none"
                       >
-                        {CLASSES.map((c) => (
+                        {ALL_CLASSES.map((c) => (
                           <option key={c.id} value={c.id}>
                             {c.sessionLabel} · {c.name}
                           </option>
@@ -689,7 +689,7 @@ export default function AdminPage() {
 
       {tab === "staffing" && (
         <div className="space-y-3">
-          {CLASSES.map((cls) => {
+          {ALL_CLASSES.map((cls) => {
             const assigned = allAssignments.filter((a) => a.classId === cls.id);
             const addingHere = staffClassId === cls.id;
             return (
@@ -836,7 +836,7 @@ export default function AdminPage() {
             </Link>
           </div>
           <p className="text-[12px] text-tertiary">
-            Seed catalog: {CLASSES.length} classes · {allAssignments.length}{" "}
+            Seed catalog: {ALL_CLASSES.length} classes · {allAssignments.length}{" "}
             assignments · {TEAMS.length} teams
           </p>
         </GlassCard>

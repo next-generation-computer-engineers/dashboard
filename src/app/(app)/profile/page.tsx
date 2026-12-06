@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Camera } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth/AuthProvider";
-import { CLASSES } from "@/data/seed";
+import { ALL_CLASSES } from "@/data/seed";
 import { useTeamsStore } from "@/lib/teams/store";
 import { useClassAssignments } from "@/lib/classes/assignmentsStore";
 import { uploadProfilePhoto } from "@/lib/firebase/storage";
@@ -315,7 +315,7 @@ export default function ProfilePage() {
             <SectionLabel>Classes & teams</SectionLabel>
             <div className="grid gap-3 sm:grid-cols-2">
               {assignments.map((a) => {
-                const cls = CLASSES.find((c) => c.id === a.classId);
+                const cls = ALL_CLASSES.find((c) => c.id === a.classId);
                 if (!cls) return null;
                 return (
                   <Link key={a.id} href={`/classes/${cls.id}`}>

@@ -52,9 +52,10 @@ export function googleCalendarUrlForTeamEvent(input: {
   startsAt: string;
   endsAt?: string;
   recurringUntil?: string;
+  freq?: "DAILY" | "WEEKLY";
 }) {
   const recurrence = input.recurringUntil
-    ? `RRULE:FREQ=WEEKLY;UNTIL=${input.recurringUntil.replace(/-/g, "")}T235959Z`
+    ? `RRULE:FREQ=${input.freq ?? "WEEKLY"};UNTIL=${input.recurringUntil.replace(/-/g, "")}T235959Z`
     : undefined;
   return googleCalendarUrl({
     title: input.title,
@@ -74,6 +75,7 @@ export function googleCalendarUrlForClass(input: {
   startsAt: string;
   endsAt: string;
   recurringUntil?: string;
+  freq?: "DAILY" | "WEEKLY";
 }) {
   return googleCalendarUrlForTeamEvent({
     title: input.title,
@@ -83,6 +85,7 @@ export function googleCalendarUrlForClass(input: {
     startsAt: input.startsAt,
     endsAt: input.endsAt,
     recurringUntil: input.recurringUntil,
+    freq: input.freq,
   });
 }
 

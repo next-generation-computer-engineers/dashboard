@@ -201,7 +201,7 @@ export const TEAMS: Team[] = [
 ];
 
 /** Normalize staff labels from the master sheet for name matching */
-function normalizeStaffLabel(label: string): string {
+export function normalizeStaffLabel(label: string): string {
   return label
     .replace(/\(.*?\)/g, " ")
     .replace(/\b(backup|shadow)\b/gi, " ")
@@ -211,11 +211,15 @@ function normalizeStaffLabel(label: string): string {
     .toLowerCase();
 }
 
+function cleanFullName(m: Pick<Member, "fullName">): string {
+  return m.fullName.replace(/\(.*?\)/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
 export function findMemberByStaffName(label: string): Member | undefined {
   const needle = normalizeStaffLabel(label);
   if (!needle) return undefined;
 
-  const exact = MEMBERS.find((m) => m.fullName.toLowerCase() === needle);
+  const exact = MEMBERS.find((m) => cleanFullName(m) === needle);
   if (exact) return exact;
 
   const preferred = MEMBERS.find(
@@ -227,7 +231,7 @@ export function findMemberByStaffName(label: string): Member | undefined {
   const tokens = needle.split(" ").filter(Boolean);
   const first = tokens[0];
   for (const m of MEMBERS) {
-    const full = m.fullName.toLowerCase();
+    const full = cleanFullName(m);
     const parts = full.split(/\s+/);
     if (tokens.length === 1) {
       if (parts[0] === first && parts.length === 1) return m;
@@ -245,18 +249,31 @@ export function findMemberByStaffName(label: string): Member | undefined {
   }
 
   // First name unique match
-  const firstMatches = MEMBERS.filter((m) => m.fullName.toLowerCase().startsWith(first + " "));
+  const firstMatches = MEMBERS.filter((m) => cleanFullName(m).startsWith(first + " "));
   if (firstMatches.length === 1 && tokens.length >= 1) return firstMatches[0];
 
   return undefined;
 }
 
+/** Staff names from the sheet that could not be matched to a member (for diagnostics). */
+export function unmatchedStaffNames(classes: ClassEntity[]): { classId: string; label: string }[] {
+  const keys: (keyof ClassEntity)[] = [
+    "leadTeachers", "seniorMentors", "supervisors", "helpers", "floaters",
+    "beginningStaff", "intermediateStaff", "advancedStaff",
+  ];
+  const out: { classId: string; label: string }[] = [];
+  for (const cls of classes)
+    for (const k of keys)
+      for (const label of (cls[k] as string[] | undefined) ?? [])
+        if (!findMemberByStaffName(label)) out.push({ classId: cls.id, label });
+  return out;
+}
+
 export function buildClassAssignments(
   classes: ClassEntity[],
-  sessionId: string
+  fallbackSessionId: string
 ): ClassAssignment[] {
   const out: ClassAssignment[] = [];
-  let n = 0;
 
   const roleBuckets: {
     role: ClassAssignment["classRole"];
@@ -278,14 +295,15 @@ export function buildClassAssignments(
           const member = findMemberByStaffName(label);
           if (!member || seen.has(member.id)) continue;
           seen.add(member.id);
-          n += 1;
+          const isShadow = /shadow/i.test(label);
           out.push({
-            id: `ca_${n}`,
+            // Deterministic id so re-seeding never duplicates or shifts assignments
+            id: `ca_${cls.id}_${member.id}`,
             classId: cls.id,
             memberId: member.id,
-            classRole: bucket.role,
-            status: "confirmed",
-            sessionId,
+            classRole: isShadow ? "shadow" : bucket.role,
+            status: isShadow ? "shadow" : "confirmed",
+            sessionId: cls.sessionId || fallbackSessionId,
             createdAt: "2026-08-01T00:00:00Z",
             updatedAt: "2026-08-01T00:00:00Z",
           });

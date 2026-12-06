@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthProvider";
-import { CLASSES } from "@/data/seed";
+import { assignmentsForMember } from "@/lib/classes/access";
+import { useSessions } from "@/lib/sessions/SessionsProvider";
+import { isSessionCurrentOrUpcoming } from "@/lib/classes/schedule";
 import { useClassAssignments } from "@/lib/classes/assignmentsStore";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { GlassCard } from "@/components/ui/GlassCard";
@@ -15,11 +17,16 @@ import { GlassCard } from "@/components/ui/GlassCard";
 export default function AttendanceLauncherPage() {
   const { member } = useAuth();
   const allAssignments = useClassAssignments((s) => s.assignments);
+  const { sessions, classes } = useSessions();
   if (!member) return null;
 
-  const mine = allAssignments.filter((a) => a.memberId === member.id);
+  const mine = assignmentsForMember(member, allAssignments, classes);
   const myIds = new Set(mine.map((a) => a.classId));
-  const list = CLASSES.filter((c) => myIds.has(c.id));
+  const list = classes.filter(
+    (c) =>
+      myIds.has(c.id) &&
+      isSessionCurrentOrUpcoming(sessions.find((x) => x.id === c.sessionId))
+  );
 
   return (
     <div>

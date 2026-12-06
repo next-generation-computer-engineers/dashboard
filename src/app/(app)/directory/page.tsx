@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { CLASSES } from "@/data/seed";
+import { ALL_CLASSES } from "@/data/seed";
 import { useMembers } from "@/lib/members/MembersProvider";
 import { useTeamsStore } from "@/lib/teams/store";
 import { useClassAssignments } from "@/lib/classes/assignmentsStore";
@@ -42,7 +42,7 @@ export default function DirectoryPage() {
         .map((t) => t.name);
       const classNames = allAssignments
         .filter((a) => a.memberId === m.id)
-        .map((a) => CLASSES.find((c) => c.id === a.classId)?.name)
+        .map((a) => ALL_CLASSES.find((c) => c.id === a.classId)?.name)
         .filter(Boolean) as string[];
 
       return memberMatchesQuery(m, query, [
@@ -113,7 +113,7 @@ export default function DirectoryPage() {
             onChange={setClassId}
             options={[
               { value: "all", label: "All classes" },
-              ...CLASSES.map((c) => ({
+              ...ALL_CLASSES.map((c) => ({
                 value: c.id,
                 label: `${c.sessionLabel} ${c.name}`,
               })),

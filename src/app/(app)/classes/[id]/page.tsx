@@ -13,19 +13,35 @@ import {
   ExternalLink,
   CalendarPlus,
 } from "lucide-react";
+import { useAuth } from "@/lib/auth/AuthProvider";
+import { hasPermission } from "@/lib/permissions";
+import { useClassAssignments } from "@/lib/classes/assignmentsStore";
+import { assignmentsForMember } from "@/lib/classes/access";
 import { useSessions } from "@/lib/sessions/SessionsProvider";
 import { cn } from "@/lib/utils";
+import { googleCalendarUrlForClass } from "@/lib/calendar";
 import {
-  googleCalendarUrlForClass,
-  nextClassOccurrence,
-} from "@/lib/calendar";
+  formatTimeRange,
+  meetingTimes,
+  nextMeetingDay,
+} from "@/lib/classes/schedule";
 
 export default function ClassDayPage() {
   const params = useParams<{ id: string }>();
-  const { getClass } = useSessions();
+  const { member } = useAuth();
+  const { getClass, sessions, classes } = useSessions();
+  const assignments = useClassAssignments((s) => s.assignments);
   const cls = getClass(params.id);
 
-  if (!cls) {
+  if (!member) return null;
+
+  // Volunteers only see classes they're assigned to; admins can see all.
+  const assigned = assignmentsForMember(member, assignments, classes).some(
+    (a) => a.classId === params.id
+  );
+  const isAdmin = hasPermission(member.roleIds, "admin:access");
+
+  if (!cls || (!assigned && !isAdmin)) {
     return (
       <div className="py-16 text-center">
         <p className="text-lg">Class not found</p>
@@ -35,6 +51,12 @@ export default function ClassDayPage() {
       </div>
     );
   }
+
+  const session = sessions.find((x) => x.id === cls.sessionId);
+  const nextDay = nextMeetingDay(cls, session) ?? new Date();
+  const { start, end } = meetingTimes(cls, nextDay);
+  const daily = /^daily$/i.test(cls.dayOfWeek);
+  const timeLabel = formatTimeRange(cls);
 
   const staffLines = [
     cls.supervisors.length > 0 && `Supervisor · ${cls.supervisors.join(", ")}`,
@@ -56,6 +78,7 @@ export default function ClassDayPage() {
       <div className="mb-8">
         <p className="text-xs text-tertiary">
           {cls.sessionLabel} · {cls.dayOfWeek}
+          {timeLabel ? ` · ${timeLabel}` : ""}
         </p>
         <h1 className="mt-1 text-2xl font-medium tracking-tight">
           {cls.name}
@@ -67,13 +90,15 @@ export default function ClassDayPage() {
       </div>
 
       <div className="space-y-2">
-        <ActionLink
-          href={cls.zoomLink}
-          title="Join Zoom"
-          subtitle={cls.zoomMeetingId ? `ID ${cls.zoomMeetingId}` : undefined}
-          icon={<Video className="h-4 w-4" />}
-          primary
-        />
+        {cls.zoomLink && (
+          <ActionLink
+            href={cls.zoomLink}
+            title="Join Zoom"
+            subtitle={cls.zoomMeetingId ? `ID ${cls.zoomMeetingId}` : undefined}
+            icon={<Video className="h-4 w-4" />}
+            primary
+          />
+        )}
         {cls.whatsappUrl && (
           <ActionLink
             href={cls.whatsappUrl}
@@ -82,29 +107,31 @@ export default function ClassDayPage() {
             icon={<MessageCircle className="h-4 w-4" />}
           />
         )}
-        <ActionLink
-          href={cls.attendanceSheetUrl}
-          title="Attendance sheet"
-          subtitle="Google Sheet"
-          icon={<ClipboardList className="h-4 w-4" />}
-        />
-        <ActionLink
-          href={cls.curriculumFolderUrl}
-          title="Curriculum"
-          subtitle="Drive folder"
-          icon={<FolderOpen className="h-4 w-4" />}
-        />
+        {cls.attendanceSheetUrl && (
+          <ActionLink
+            href={cls.attendanceSheetUrl}
+            title="Attendance sheet"
+            subtitle="Google Sheet"
+            icon={<ClipboardList className="h-4 w-4" />}
+          />
+        )}
+        {cls.curriculumFolderUrl && (
+          <ActionLink
+            href={cls.curriculumFolderUrl}
+            title="Curriculum"
+            subtitle="Drive folder"
+            icon={<FolderOpen className="h-4 w-4" />}
+          />
+        )}
         <a
           href={googleCalendarUrlForClass({
             title: `CENG ${cls.name} (${cls.sessionLabel})`,
             description: `Attendance: ${cls.attendanceSheetUrl}\nCurriculum: ${cls.curriculumFolderUrl}`,
             zoomLink: cls.zoomLink,
-            startsAt: nextClassOccurrence(cls.dayOfWeek, 10, 0).toISOString(),
-            endsAt: new Date(
-              nextClassOccurrence(cls.dayOfWeek, 10, 0).getTime() +
-                90 * 60 * 1000
-            ).toISOString(),
-            recurringUntil: "2026-11-21",
+            startsAt: start.toISOString(),
+            endsAt: end.toISOString(),
+            recurringUntil: session?.endDate,
+            freq: daily ? "DAILY" : "WEEKLY",
           })}
           target="_blank"
           rel="noopener noreferrer"
@@ -116,7 +143,7 @@ export default function ClassDayPage() {
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-medium">Google Calendar</span>
             <span className="mt-0.5 block text-xs text-tertiary">
-              Add weekly class
+              {daily ? "Add daily class" : "Add weekly class"}
             </span>
           </span>
           <ExternalLink className="h-3.5 w-3.5 text-tertiary" />

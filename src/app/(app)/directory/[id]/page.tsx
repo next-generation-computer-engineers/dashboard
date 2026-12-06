@@ -13,7 +13,7 @@ import {
   Check,
 } from "lucide-react";
 import { useState } from "react";
-import { CLASSES } from "@/data/seed";
+import { ALL_CLASSES } from "@/data/seed";
 import { useMembers } from "@/lib/members/MembersProvider";
 import { useTeamsStore } from "@/lib/teams/store";
 import { useClassAssignments } from "@/lib/classes/assignmentsStore";
@@ -56,7 +56,7 @@ export default function MemberProfilePage() {
     .filter((a) => a.memberId === member.id)
     .map((a) => ({
       ...a,
-      cls: CLASSES.find((c) => c.id === a.classId),
+      cls: ALL_CLASSES.find((c) => c.id === a.classId),
     }));
 
   async function copy(value: string, key: string) {

@@ -12,11 +12,11 @@ import {
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { ClassEntity, Session } from "@/types";
-import { CLASSES as SEED_CLASSES, CURRENT_SESSION } from "@/data/seed";
+import { ALL_CLASSES as SEED_CLASSES, CURRENT_SESSION, SESSIONS } from "@/data/seed";
 import { apiFetch } from "@/lib/api/client";
 import { isFirebaseConfigured } from "@/lib/firebase/client";
 
-const SEED_SESSIONS: Session[] = [CURRENT_SESSION];
+const SEED_SESSIONS: Session[] = SESSIONS;
 
 type SessionsStore = {
   sessions: Session[];
@@ -296,10 +296,19 @@ export function SessionsProvider({ children }: { children: ReactNode }) {
     [classes]
   );
 
-  const activeSession = useMemo(
-    () => sessions.find((s) => s.isActive) ?? sessions[0] ?? CURRENT_SESSION,
-    [sessions]
-  );
+  // Active = session running today, else the next one starting, else the latest.
+  const activeSession = useMemo(() => {
+    const today = new Date().toISOString().slice(0, 10);
+    const byStart = [...sessions].sort((a, b) =>
+      a.startDate.localeCompare(b.startDate)
+    );
+    return (
+      byStart.find((s) => s.startDate <= today && today <= s.endDate) ??
+      byStart.find((s) => s.startDate > today) ??
+      byStart[byStart.length - 1] ??
+      CURRENT_SESSION
+    );
+  }, [sessions]);
 
   const value = useMemo<SessionsContextValue>(
     () => ({

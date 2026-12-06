@@ -1,0 +1,422 @@
+{
+  "sessions": [
+    {
+      "id": "session_christmas_2026",
+      "name": "Christmas 2026",
+      "season": "Christmas",
+      "year": 2026,
+      "startDate": "2026-12-28",
+      "endDate": "2027-01-02",
+      "isActive": false
+    },
+    {
+      "id": "session_spring_1_2027",
+      "name": "Spring 1 2027",
+      "season": "Spring",
+      "year": 2027,
+      "startDate": "2027-01-06",
+      "endDate": "2027-02-10",
+      "isActive": false
+    },
+    {
+      "id": "session_spring_2_2027",
+      "name": "Spring 2 2027",
+      "season": "Spring",
+      "year": 2027,
+      "startDate": "2027-01-09",
+      "endDate": "2027-02-13",
+      "isActive": false
+    }
+  ],
+  "classes": [
+    {
+      "id": "christmas_minecraft",
+      "sessionId": "session_christmas_2026",
+      "name": "Minecraft",
+      "subject": "Minecraft",
+      "sessionLabel": "Christmas",
+      "dayOfWeek": "Daily",
+      "timeStart": "16:00",
+      "timeEnd": "18:00",
+      "dateRange": "Dec 28, 2026 – Jan 2, 2027 (no class Jan 1)",
+      "studentCountLabel": "37 students",
+      "zoomLink": "https://us02web.zoom.us/j/86903927290",
+      "zoomMeetingId": "869 0392 7290",
+      "attendanceSheetUrl": "https://docs.google.com/spreadsheets/d/1bxVGlbDtuDDtPsJnOQPIKv58pyQ0N32ULFqWOJNIcPs/edit?gid=0",
+      "curriculumFolderUrl": "https://drive.google.com/drive/folders/1EhJk-DnCkJwB5jrga6yJppD_yAg7VVGI",
+      "classFolderUrl": "https://drive.google.com/drive/folders/1HvawbpbIJot3Wjnqj_F7xVMn6UjYyHJf?usp=drive_link",
+      "parentPresentationUrl": "https://docs.google.com/presentation/d/1HirEYHWacCH_FlYVJy5WfNkOTn_ktwUL0Es07TvTENc/edit?usp=sharing",
+      "parentEmailDocUrl": "https://docs.google.com/document/d/1r0-8Tee9HoKFKcsG8A88tDbRMpx6eBYQ7dmQA2G_FRw/edit?usp=sharing",
+      "registrationFormUrl": "https://forms.gle/qqcEusKBMEECGh8ZA",
+      "icebreakersUrl": "https://docs.google.com/document/d/1xBeIImKQ23-SF33KbEoIP0UwxL0vpGjfVBOkwCh5fdA/edit?usp=sharing",
+      "officeHoursUrl": "https://tinyurl.com/CENGOfficeHour26-27",
+      "status": "active",
+      "leadTeachers": [
+        "Dhruv S"
+      ],
+      "seniorMentors": [
+        "Justin"
+      ],
+      "supervisors": [],
+      "helpers": [
+        "Ethan Tan"
+      ],
+      "floaters": [],
+      "beginningStaff": [],
+      "intermediateStaff": [],
+      "advancedStaff": [
+        "Lior Balan",
+        "Harsha Sadhana(Shadow)"
+      ]
+    },
+    {
+      "id": "christmas_roblox",
+      "sessionId": "session_christmas_2026",
+      "name": "Roblox",
+      "subject": "Roblox",
+      "sessionLabel": "Christmas",
+      "dayOfWeek": "Daily",
+      "timeStart": "16:00",
+      "timeEnd": "18:00",
+      "dateRange": "Dec 28, 2026 – Jan 2, 2027 (no class Jan 1)",
+      "studentCountLabel": "19 students",
+      "zoomLink": "https://us02web.zoom.us/j/81027157595",
+      "zoomMeetingId": "810 2715 7595",
+      "attendanceSheetUrl": "https://docs.google.com/spreadsheets/d/1yT6BLxw7RUUDor-CiF0UCbvx9ZzmE9iNJxWRmn4hV5A/edit?gid=635335394",
+      "curriculumFolderUrl": "https://drive.google.com/drive/folders/19QtEGXaPQkohoCnoBfHqL4JPnVNSLt2g?usp=drive_link",
+      "classFolderUrl": "https://drive.google.com/drive/folders/1rb-YrsezO2HdvRY_m_StgaJtBuTUQaCP?usp=drive_link",
+      "parentPresentationUrl": "https://docs.google.com/presentation/d/1aLQsegsmehaiyQndQJO1uulJtKPDROBdCSGvjYRrgoI/edit?slide=id.g36eb331e18f_1_0",
+      "parentEmailDocUrl": "https://docs.google.com/document/d/1BB5Vhd_kUUOw522LGtfYItLtK68y3wzu4LY1sJLh2n4/edit?tab=t.0",
+      "registrationFormUrl": "https://docs.google.com/forms/d/1a6fzrzUQLnL-VZiMsbEtgfhkzd23hddkQFCbb9EkN0I/edit",
+      "icebreakersUrl": "https://docs.google.com/document/d/1xBeIImKQ23-SF33KbEoIP0UwxL0vpGjfVBOkwCh5fdA/edit?usp=sharing",
+      "officeHoursUrl": "https://tinyurl.com/CENGOfficeHour26-27",
+      "status": "active",
+      "leadTeachers": [
+        "Evan O",
+        "Nidish"
+      ],
+      "seniorMentors": [],
+      "supervisors": [],
+      "helpers": [],
+      "floaters": [],
+      "beginningStaff": [],
+      "intermediateStaff": [],
+      "advancedStaff": []
+    },
+    {
+      "id": "christmas_generative_ai",
+      "sessionId": "session_christmas_2026",
+      "name": "Generative AI",
+      "subject": "Generative AI",
+      "sessionLabel": "Christmas",
+      "dayOfWeek": "Daily",
+      "timeStart": "16:00",
+      "timeEnd": "18:00",
+      "dateRange": "Dec 28, 2026 – Jan 2, 2027 (no class Jan 1)",
+      "studentCountLabel": "18 students",
+      "zoomLink": "https://us02web.zoom.us/j/84753998013",
+      "zoomMeetingId": "847 5399 8013",
+      "attendanceSheetUrl": "https://docs.google.com/spreadsheets/d/1gUGBO7dykd9P8rC73IQBgh7bYtMneRL82nfJ8U_Cr5Y/edit?usp=sharing",
+      "curriculumFolderUrl": "https://drive.google.com/drive/folders/1yxs9X5ypYvhWHD3znWyi9tgB-9FneZRb?usp=drive_link",
+      "classFolderUrl": "https://drive.google.com/drive/folders/13EEvog33cNZ4hxBnqVzG_iMZ8ajg29OO?usp=drive_link",
+      "parentPresentationUrl": "https://docs.google.com/presentation/d/1b97lXZBiIEp52ncFKsJQYM6NQwgTUMeAXI5NnE5fFgU/edit?usp=sharing",
+      "parentEmailDocUrl": "https://docs.google.com/document/d/1za2WkD1mNob65u8tkrDzu3ZuUllh46SRiQIGn2ODDW0/edit?usp=sharing",
+      "registrationFormUrl": "https://forms.gle/1sZEv8hUXGgFLzjk8",
+      "icebreakersUrl": "https://docs.google.com/document/d/1xBeIImKQ23-SF33KbEoIP0UwxL0vpGjfVBOkwCh5fdA/edit?usp=sharing",
+      "officeHoursUrl": "https://tinyurl.com/CENGOfficeHour26-27",
+      "status": "active",
+      "leadTeachers": [
+        "Arjun"
+      ],
+      "seniorMentors": [
+        "Harshit"
+      ],
+      "supervisors": [],
+      "helpers": [
+        "Aarav Parikh (Shadow, Out 12/28,29, and 30)"
+      ],
+      "floaters": [],
+      "beginningStaff": [
+        "Omri",
+        "Praneetha Senthilkumar (Shadow)",
+        "Arjun Kalwane",
+        "Lydia Chang (out 12/28)"
+      ],
+      "intermediateStaff": [
+        "Lia"
+      ],
+      "advancedStaff": [
+        "Viba Mohan"
+      ]
+    },
+    {
+      "id": "spring1_scratch",
+      "sessionId": "session_spring_1_2027",
+      "name": "Scratch",
+      "subject": "Scratch",
+      "sessionLabel": "Spring 1",
+      "dayOfWeek": "Wednesday",
+      "timeStart": "16:00",
+      "timeEnd": "18:00",
+      "dateRange": "Jan 6 – Feb 10, 2027",
+      "studentCountLabel": "5 students",
+      "zoomLink": "https://us02web.zoom.us/launch/jc/85254957915",
+      "zoomMeetingId": "852 5495 7915",
+      "attendanceSheetUrl": "https://docs.google.com/spreadsheets/d/1fKYPLp1GHKYj2ES5HQSjWSeSTMoXUsdbhC9DH75upF8/edit?usp=sharing",
+      "curriculumFolderUrl": "https://drive.google.com/drive/folders/13d7y1OAJM5Ir0yOARERUysHv7HJ68zWD?usp=drive_link",
+      "classFolderUrl": "https://drive.google.com/drive/folders/1OFWX_lKF9XkY1MvpynVDjCV7AQn3Gbd-?usp=sharing",
+      "parentPresentationUrl": "https://docs.google.com/presentation/d/1CEJz9aUF6QH1nRNtKyh1BdMJlTT-8KOFm6R5duR9W00/edit?usp=sharing",
+      "parentEmailDocUrl": "https://docs.google.com/document/d/1NoGMTbh4zT7Yb7qjXKduFlMMe4Zj03qIuZ4yWv7lOsQ/edit?usp=sharing",
+      "registrationFormUrl": "https://docs.google.com/forms/d/11saU-eKebuYEc9sPVbNL9SlSQVRZU1I8XZMKEFbAauE/edit",
+      "icebreakersUrl": "https://docs.google.com/document/d/1xBeIImKQ23-SF33KbEoIP0UwxL0vpGjfVBOkwCh5fdA/edit?usp=sharing",
+      "officeHoursUrl": "https://docs.google.com/spreadsheets/d/1e4akZyZ8yGuUhRb0dzQbiz59HsA51v5KcV3BlNGabsM/edit?gid=1473826036",
+      "status": "active",
+      "leadTeachers": [],
+      "seniorMentors": [],
+      "supervisors": [],
+      "helpers": [],
+      "floaters": [],
+      "beginningStaff": [
+        "Maximilian Tjiong",
+        "Nidish Bommakanti"
+      ],
+      "intermediateStaff": [
+        "Soum",
+        "Aarav Parikh"
+      ],
+      "advancedStaff": []
+    },
+    {
+      "id": "spring1_javascript",
+      "sessionId": "session_spring_1_2027",
+      "name": "JavaScript",
+      "subject": "JavaScript",
+      "sessionLabel": "Spring 1",
+      "dayOfWeek": "Wednesday",
+      "timeStart": "16:00",
+      "timeEnd": "18:00",
+      "dateRange": "Jan 6 – Feb 10, 2027",
+      "studentCountLabel": "14 students",
+      "zoomLink": "https://us02web.zoom.us/j/82508420005",
+      "zoomMeetingId": "825 0842 0005",
+      "attendanceSheetUrl": "https://docs.google.com/spreadsheets/d/1n4vfBna-A83Z4k3wD_z0xZ6tTV126e43S9dP3hixs4Q/edit?usp=sharing",
+      "curriculumFolderUrl": "https://drive.google.com/drive/folders/1uKIrEnM9N1gzIQAvFhf3zS0-7mgHFjij",
+      "classFolderUrl": "https://drive.google.com/drive/folders/1yAWddpoYkItnuAQk8ehXx24-wf5fLCDg?usp=sharing",
+      "parentPresentationUrl": "https://docs.google.com/presentation/d/16pb6H6R2irAB_ExnAa_EDgTQ4gwMnrrRh6SvUUhAk6Y/edit?slide=id.ge190ab1340_0_18",
+      "parentEmailDocUrl": "https://docs.google.com/document/d/19blTrizUfnLAOH30RtDaSEg8f5cG6D8kfAnm8v1gRJI/edit?tab=t.0",
+      "registrationFormUrl": "https://docs.google.com/forms/d/1kZOjzxaUzT2O8KDTKqtr-vlzDPVtIrdFDbiPkFhF19Y/edit",
+      "icebreakersUrl": "https://docs.google.com/document/d/1xBeIImKQ23-SF33KbEoIP0UwxL0vpGjfVBOkwCh5fdA/edit?usp=sharing",
+      "officeHoursUrl": "https://docs.google.com/spreadsheets/d/1e4akZyZ8yGuUhRb0dzQbiz59HsA51v5KcV3BlNGabsM/edit?gid=1473826036",
+      "status": "active",
+      "leadTeachers": [
+        "Mel Kirti"
+      ],
+      "seniorMentors": [],
+      "supervisors": [],
+      "helpers": [],
+      "floaters": [],
+      "beginningStaff": [
+        "Arjun",
+        "Aprameyan"
+      ],
+      "intermediateStaff": [
+        "Quinn",
+        "Lia"
+      ],
+      "advancedStaff": [
+        "Elrik Spear (Shadow)",
+        "Ankan Shah (don't know out dates yet)"
+      ]
+    },
+    {
+      "id": "spring1_python",
+      "sessionId": "session_spring_1_2027",
+      "name": "Python",
+      "subject": "Python",
+      "sessionLabel": "Spring 1",
+      "dayOfWeek": "Wednesday",
+      "timeStart": "16:00",
+      "timeEnd": "18:00",
+      "dateRange": "Jan 6 – Feb 10, 2027",
+      "studentCountLabel": "9 students",
+      "zoomLink": "https://us02web.zoom.us/j/88020976875",
+      "zoomMeetingId": "880 2097 6875",
+      "attendanceSheetUrl": "https://docs.google.com/spreadsheets/d/1ZSMY-lAQIQWpRV3wWpgOlSV4OVZn79WslKEyPJwSBvM/edit?usp=sharing",
+      "curriculumFolderUrl": "https://drive.google.com/drive/folders/16aQwos_uDLRMkeNz7jwoA8NFBiiWRekE?usp=sharing",
+      "classFolderUrl": "https://drive.google.com/drive/folders/1SaIyTkAuW5M8PU_dG7XGzw6Wo8QQkkRc?usp=sharing",
+      "parentPresentationUrl": "https://docs.google.com/presentation/d/11Hd5p_-PPsGN2_tKfqQ71WKnicINZiY2EHQ1tUwE7wo/edit?slide=id.ge7d57bb4e4_0_19",
+      "registrationFormUrl": "https://docs.google.com/forms/d/1yEf92N2blnzxYun_eOu-V-I3GpEyEZhNfvGBhPacJpM/edit",
+      "icebreakersUrl": "https://docs.google.com/document/d/1xBeIImKQ23-SF33KbEoIP0UwxL0vpGjfVBOkwCh5fdA/edit?usp=sharing",
+      "officeHoursUrl": "https://docs.google.com/spreadsheets/d/1e4akZyZ8yGuUhRb0dzQbiz59HsA51v5KcV3BlNGabsM/edit?gid=1473826036",
+      "status": "active",
+      "leadTeachers": [
+        "Mel Kirti"
+      ],
+      "seniorMentors": [],
+      "supervisors": [],
+      "helpers": [],
+      "floaters": [],
+      "beginningStaff": [
+        "Kavni Sinha (shadow)",
+        "Kunshi Sinha (shadow)",
+        "Praneetha Senthilkumar",
+        "Rivaan Arvapalli",
+        "Sahasra Bheemani (shadow)"
+      ],
+      "intermediateStaff": [
+        "Coco Liu",
+        "Carsten Pribadi",
+        "Sabarish Deepan Chakkaravarthy Usha(shadow)"
+      ],
+      "advancedStaff": [
+        "Viba"
+      ]
+    },
+    {
+      "id": "spring2_scratch",
+      "sessionId": "session_spring_2_2027",
+      "name": "Scratch",
+      "subject": "Scratch",
+      "sessionLabel": "Spring 2",
+      "dayOfWeek": "Saturday",
+      "timeStart": "16:00",
+      "timeEnd": "18:00",
+      "dateRange": "Jan 9 – Feb 13, 2027",
+      "studentCountLabel": "2 students",
+      "zoomLink": "https://us02web.zoom.us/j/84766907480",
+      "zoomMeetingId": "847 6690 7480",
+      "attendanceSheetUrl": "https://docs.google.com/spreadsheets/d/10Vo3V2G3WykSn_C3J-Fg6u4MCUOxkOIKgSy7fTm6fhs/edit?usp=sharing",
+      "curriculumFolderUrl": "https://drive.google.com/drive/folders/13d7y1OAJM5Ir0yOARERUysHv7HJ68zWD?usp=drive_link",
+      "classFolderUrl": "https://drive.google.com/drive/folders/1e3Ri7anvs05ITtVXEGGgnBMgkA7xUBsJ?usp=drive_link",
+      "parentPresentationUrl": "https://docs.google.com/presentation/d/1ulTgnFEHBASimx2Rq-Zis2VzA2UjhYgk9P_Hi5uVPPA/edit?usp=sharing",
+      "parentEmailDocUrl": "https://docs.google.com/document/d/1ruDrJ9X1I1YWKa-TrB3NTKTVJO48oPO0VpN69nfYN5s/edit?tab=t.0",
+      "registrationFormUrl": "https://docs.google.com/forms/d/1bY5TPeirpUE5gpxoL0ocLmFi8Yz2TkZkWjYrL-bLHj4/edit",
+      "icebreakersUrl": "https://docs.google.com/document/d/1xBeIImKQ23-SF33KbEoIP0UwxL0vpGjfVBOkwCh5fdA/edit?usp=sharing",
+      "status": "active",
+      "leadTeachers": [],
+      "seniorMentors": [],
+      "supervisors": [],
+      "helpers": [],
+      "floaters": [],
+      "beginningStaff": [
+        "Evan Chen",
+        "Cooper Yang (shadow, any class)"
+      ],
+      "intermediateStaff": [
+        "Aarav Parikh"
+      ],
+      "advancedStaff": []
+    },
+    {
+      "id": "spring2_javascript",
+      "sessionId": "session_spring_2_2027",
+      "name": "Javascript",
+      "subject": "Javascript",
+      "sessionLabel": "Spring 2",
+      "dayOfWeek": "Saturday",
+      "timeStart": "16:00",
+      "timeEnd": "18:00",
+      "dateRange": "Jan 9 – Feb 13, 2027",
+      "studentCountLabel": "22 students",
+      "zoomLink": "https://us02web.zoom.us/j/86126635647",
+      "zoomMeetingId": "861 2663 5647",
+      "attendanceSheetUrl": "https://docs.google.com/spreadsheets/d/1znIHkmJT-mMbd97MmCNBBD_3bJVQ6UIM00MfGLbBVH0/edit?usp=drive_web&ouid=102625372028705918612",
+      "curriculumFolderUrl": "https://drive.google.com/drive/folders/1uKIrEnM9N1gzIQAvFhf3zS0-7mgHFjij",
+      "classFolderUrl": "https://drive.google.com/drive/folders/1fkuC-AJJENiNGjt2Rijf31epAmx9e2cc?usp=drive_link",
+      "parentPresentationUrl": "https://docs.google.com/presentation/d/1fjqY0-pVnNnlFj39fYWv-iYtUdxWSZv944USAxDMeio/edit?slide=id.ge190ab1340_0_658",
+      "parentEmailDocUrl": "https://docs.google.com/document/d/1g8bJJwMyYL_-wj00r3XtJUIQxZxJ2yVOY2iBS78NIgU/edit?tab=t.0",
+      "registrationFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSe5n4nLIaIHCpUKi1JUg_2iZQnuDUDmEWVtCkXAUH-My6GPtw/viewform?usp=publish-editor",
+      "icebreakersUrl": "https://docs.google.com/document/d/1xBeIImKQ23-SF33KbEoIP0UwxL0vpGjfVBOkwCh5fdA/edit?usp=sharing",
+      "status": "active",
+      "leadTeachers": [
+        "Arjun"
+      ],
+      "seniorMentors": [],
+      "supervisors": [],
+      "helpers": [],
+      "floaters": [],
+      "beginningStaff": [
+        "yvonne",
+        "Arjun"
+      ],
+      "intermediateStaff": [
+        "Lia"
+      ],
+      "advancedStaff": []
+    },
+    {
+      "id": "spring2_python",
+      "sessionId": "session_spring_2_2027",
+      "name": "Python",
+      "subject": "Python",
+      "sessionLabel": "Spring 2",
+      "dayOfWeek": "Saturday",
+      "timeStart": "16:00",
+      "timeEnd": "18:00",
+      "dateRange": "Jan 9 – Feb 13, 2027",
+      "studentCountLabel": "12 students",
+      "zoomLink": "https://us02web.zoom.us/j/88019911172",
+      "zoomMeetingId": "880 1991 1172",
+      "attendanceSheetUrl": "https://docs.google.com/spreadsheets/d/1Cxc7qLRMuumc6zXhZDV3cJT7YPqS2IFJGm-Jg9onehs/edit?usp=sharing",
+      "curriculumFolderUrl": "https://drive.google.com/drive/folders/16aQwos_uDLRMkeNz7jwoA8NFBiiWRekE?usp=sharing",
+      "classFolderUrl": "https://drive.google.com/drive/folders/1sNq_HVFrh67pEW_yaAfqbJtbKMwbdStI?usp=drive_link",
+      "registrationFormUrl": "https://docs.google.com/forms/d/1vvFRFiOyDeJvETgrAH94RZWVH-A91vQljkvSZaccz9A/edit",
+      "icebreakersUrl": "https://docs.google.com/document/d/1xBeIImKQ23-SF33KbEoIP0UwxL0vpGjfVBOkwCh5fdA/edit?usp=sharing",
+      "status": "active",
+      "leadTeachers": [],
+      "seniorMentors": [],
+      "supervisors": [],
+      "helpers": [],
+      "floaters": [],
+      "beginningStaff": [
+        "Yevhenii Logvin",
+        "Praneetha Senthilkumark",
+        "Sahasra Bheemani",
+        "Evan Sanguanruang"
+      ],
+      "intermediateStaff": [
+        "Coco Liu",
+        "Nidish Bommakanti",
+        "Edmund Jin"
+      ],
+      "advancedStaff": []
+    },
+    {
+      "id": "spring2_robotics",
+      "sessionId": "session_spring_2_2027",
+      "name": "Robotics",
+      "subject": "Robotics",
+      "sessionLabel": "Spring 2",
+      "dayOfWeek": "Saturday",
+      "timeStart": "16:00",
+      "timeEnd": "18:00",
+      "dateRange": "Jan 9 – Feb 13, 2027",
+      "studentCountLabel": "10 students",
+      "zoomLink": "https://us06web.zoom.us/j/85979306171",
+      "zoomMeetingId": "859 7930 6171",
+      "attendanceSheetUrl": "https://docs.google.com/spreadsheets/d/1sT5XcP6WwFsmnrggBUbGy8p5TEbln2NoPpcpmyNQ1Ag/edit?usp=sharing",
+      "curriculumFolderUrl": "https://drive.google.com/drive/folders/1UrJdrbVHf5irf80txe0BMLM0kMetFWvl?usp=drive_link",
+      "classFolderUrl": "https://drive.google.com/drive/folders/1tSQ5iqYxnnzMrpWEqEo9f5RhRiDX_X2S?usp=drive_link",
+      "registrationFormUrl": "https://forms.gle/Ra6zimVBjppxuKZR9",
+      "icebreakersUrl": "https://docs.google.com/document/d/1xBeIImKQ23-SF33KbEoIP0UwxL0vpGjfVBOkwCh5fdA/edit?usp=sharing",
+      "status": "active",
+      "leadTeachers": [],
+      "seniorMentors": [
+        "Karthik Yarakaraju"
+      ],
+      "supervisors": [
+        "Om K"
+      ],
+      "helpers": [],
+      "floaters": [],
+      "beginningStaff": [
+        "Aiden A"
+      ],
+      "intermediateStaff": [
+        "Tommy L",
+        "Karthik Yarakaraju"
+      ],
+      "advancedStaff": []
+    }
+  ]
+}

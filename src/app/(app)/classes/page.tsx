@@ -4,17 +4,24 @@ import Link from "next/link";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { useSessions } from "@/lib/sessions/SessionsProvider";
 import { useClassAssignments } from "@/lib/classes/assignmentsStore";
+import { assignmentsForMember } from "@/lib/classes/access";
+import { isSessionCurrentOrUpcoming } from "@/lib/classes/schedule";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export default function ClassesPage() {
   const { member } = useAuth();
-  const { classes } = useSessions();
+  const { classes, sessions } = useSessions();
   const allAssignments = useClassAssignments((s) => s.assignments);
   if (!member) return null;
 
-  const mine = allAssignments.filter((a) => a.memberId === member.id);
+  const mine = assignmentsForMember(member, allAssignments, classes);
   const myClassIds = new Set(mine.map((a) => a.classId));
-  const myClasses = classes.filter((c) => myClassIds.has(c.id));
+  // Only my classes, and only sessions that haven't ended yet.
+  const myClasses = classes
+    .filter((c) => myClassIds.has(c.id))
+    .filter((c) =>
+      isSessionCurrentOrUpcoming(sessions.find((s) => s.id === c.sessionId))
+    );
   const list = myClasses.length > 0 ? myClasses : [];
   const showingNone = list.length === 0;
 
