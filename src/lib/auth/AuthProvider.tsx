@@ -23,6 +23,7 @@ import {
 } from "firebase/auth";
 import { getFirebaseAuth, isFirebaseConfigured } from "@/lib/firebase/client";
 import { useMembers } from "@/lib/members/MembersProvider";
+import { needsOnboardingGate } from "@/lib/onboarding/gate";
 import type { Member } from "@/types";
 
 interface AuthContextValue {
@@ -100,6 +101,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     loading: membersLoading,
     getById,
     findByEmail,
+    refresh,
     linkAuthUser,
     saveProfile,
   } = useMembers();
@@ -235,30 +237,47 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signUpEmail = useCallback(
     async (email: string, password: string, fullName: string) => {
       const auth = requireFirebase();
-      const roster = findByEmail(email);
-      if (!roster) {
-        throw new Error(
-          "This email isn’t on the CENG volunteer list. Use your home, school, or @cengclass.org email."
-        );
-      }
+      // Create the Auth user first so Firestore member reads are allowed, then link.
       linkedUidRef.current = null;
-      const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
-      const name = fullName.trim() || roster.fullName;
-      if (name) {
-        await updateProfile(cred.user, { displayName: name });
-      }
-      const linked = await linkAuthUser({
-        uid: cred.user.uid,
-        email: cred.user.email ?? email,
-        displayName: name,
-        photoURL: cred.user.photoURL,
-      });
-      if (linked) {
+      const cred = await createUserWithEmailAndPassword(
+        auth,
+        email.trim(),
+        password
+      );
+      try {
+        await refresh();
+        const linked = await linkAuthUser({
+          uid: cred.user.uid,
+          email: cred.user.email ?? email,
+          displayName: fullName.trim() || cred.user.displayName,
+          photoURL: cred.user.photoURL,
+        });
+        if (!linked) {
+          await firebaseSignOut(auth);
+          // Best-effort: leave the Auth user; staff can clean up. Prefer clear error.
+          throw new Error(
+            "This email isn’t on the CENG volunteer list. Use the same email you were invited with."
+          );
+        }
+        const name = fullName.trim() || linked.fullName;
+        if (name) {
+          await updateProfile(cred.user, { displayName: name });
+        }
         linkedUidRef.current = cred.user.uid;
         setResolvedMember(linked);
+      } catch (err) {
+        // If link failed after create, sign out so AuthGate doesn't strand them.
+        if (auth.currentUser) {
+          try {
+            await firebaseSignOut(auth);
+          } catch {
+            /* ignore */
+          }
+        }
+        throw err;
       }
     },
-    [findByEmail, linkAuthUser]
+    [refresh, linkAuthUser]
   );
 
   const signInGoogle = useCallback(async () => {
@@ -267,24 +286,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     provider.setCustomParameters({ prompt: "select_account" });
     linkedUidRef.current = null;
     const result = await signInWithPopup(auth, provider);
-    const roster = findByEmail(result.user.email);
-    if (!roster) {
-      await firebaseSignOut(auth);
-      throw new Error(
-        "That Google account isn’t on the CENG volunteer list. Use your home, school, or @cengclass.org email."
-      );
-    }
+    // linkAuthUser refreshes Firestore after auth — invitees aren't in the
+    // pre-login seed roster because member reads require being signed in.
     const linked = await linkAuthUser({
       uid: result.user.uid,
       email: result.user.email ?? "",
       displayName: result.user.displayName,
       photoURL: result.user.photoURL,
     });
-    if (linked) {
-      linkedUidRef.current = result.user.uid;
-      setResolvedMember(linked);
+    if (!linked) {
+      await firebaseSignOut(auth);
+      throw new Error(
+        "That Google account isn’t on the CENG volunteer list. Use the same email you were invited with (home, school, or @cengclass.org)."
+      );
     }
-  }, [findByEmail, linkAuthUser]);
+    linkedUidRef.current = result.user.uid;
+    setResolvedMember(linked);
+  }, [linkAuthUser]);
 
   const resetPassword = useCallback(async (email: string) => {
     const auth = requireFirebase();

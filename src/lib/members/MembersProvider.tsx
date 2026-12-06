@@ -23,6 +23,7 @@ import { buildSearchKeywords } from "@/lib/utils";
 import { getFirebaseAuth, isFirebaseConfigured } from "@/lib/firebase/client";
 import {
   fetchAllMembers,
+  fetchMemberByEmail,
   linkAuthUserToMember,
   updateMemberProfile,
   adminUpdateMember,
@@ -73,7 +74,7 @@ interface MembersContextValue {
   source: "firestore" | "seed";
   getById: (id: string) => Member | undefined;
   findByEmail: (email?: string | null) => Member | undefined;
-  refresh: () => Promise<void>;
+  refresh: () => Promise<Member[]>;
   linkAuthUser: (opts: {
     uid: string;
     email: string;
@@ -106,40 +107,53 @@ export function MembersProvider({ children }: { children: ReactNode }) {
   const [source, setSource] = useState<"firestore" | "seed">("seed");
   const [loading, setLoading] = useState(firebaseReady);
   const initialLoadDone = useRef(false);
-  const refreshInFlight = useRef(false);
+  const refreshInFlight = useRef<Promise<Member[]> | null>(null);
+  const membersRef = useRef(members);
+  membersRef.current = members;
 
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (): Promise<Member[]> => {
     if (!firebaseReady) {
       setMembers(SEED_MEMBERS);
       setSource("seed");
       setLoading(false);
       initialLoadDone.current = true;
-      return;
+      return SEED_MEMBERS;
     }
-    if (refreshInFlight.current) return;
-    refreshInFlight.current = true;
+    if (refreshInFlight.current) return refreshInFlight.current;
+
     // Only block the UI on the first load — later refreshes must not unmount the app
     if (!initialLoadDone.current) setLoading(true);
-    try {
-      const remote = await fetchAllMembers();
-      if (remote.length > 0) {
-        setMembers(mergeRoster(SEED_MEMBERS, remote));
-        setSource("firestore");
-      } else {
-        setMembers(SEED_MEMBERS);
-        setSource("seed");
+
+    const run = (async (): Promise<Member[]> => {
+      let next = membersRef.current;
+      try {
+        const remote = await fetchAllMembers();
+        if (remote.length > 0) {
+          next = mergeRoster(SEED_MEMBERS, remote);
+          setMembers(next);
+          setSource("firestore");
+        } else if (!initialLoadDone.current) {
+          next = SEED_MEMBERS;
+          setMembers(SEED_MEMBERS);
+          setSource("seed");
+        }
+      } catch (err) {
+        console.warn("[members] Firestore load failed, using seed", err);
+        if (!initialLoadDone.current) {
+          next = SEED_MEMBERS;
+          setMembers(SEED_MEMBERS);
+          setSource("seed");
+        }
+      } finally {
+        refreshInFlight.current = null;
+        initialLoadDone.current = true;
+        setLoading(false);
       }
-    } catch (err) {
-      console.warn("[members] Firestore load failed, using seed", err);
-      if (!initialLoadDone.current) {
-        setMembers(SEED_MEMBERS);
-        setSource("seed");
-      }
-    } finally {
-      refreshInFlight.current = false;
-      initialLoadDone.current = true;
-      setLoading(false);
-    }
+      return next;
+    })();
+
+    refreshInFlight.current = run;
+    return run;
   }, [firebaseReady]);
 
   useEffect(() => {
@@ -185,7 +199,28 @@ export function MembersProvider({ children }: { children: ReactNode }) {
       displayName?: string | null;
       photoURL?: string | null;
     }) => {
-      const local = findByEmail(opts.email);
+      // After Google sign-in, the local roster may still be seed-only (members
+      // require auth to read). Refresh / query Firestore before giving up.
+      let local = findByEmail(opts.email);
+      if (!local && firebaseReady) {
+        try {
+          const roster = await refresh();
+          local =
+            roster.find((m) => emailsMatch(m, opts.email)) ??
+            (await fetchMemberByEmail(opts.email)) ??
+            undefined;
+          if (local) {
+            setMembers((prev) => {
+              const exists = prev.some((m) => m.id === local!.id);
+              return exists
+                ? prev.map((m) => (m.id === local!.id ? { ...m, ...local! } : m))
+                : mergeRoster(prev, [local!]);
+            });
+          }
+        } catch (err) {
+          console.warn("[members] post-auth roster lookup failed", err);
+        }
+      }
       if (!local) return null;
       if (!firebaseReady) {
         return { ...local, authUid: opts.uid };
@@ -213,7 +248,7 @@ export function MembersProvider({ children }: { children: ReactNode }) {
         return { ...local, authUid: opts.uid };
       }
     },
-    [findByEmail, firebaseReady]
+    [findByEmail, firebaseReady, refresh]
   );
 
   const saveProfile = useCallback(

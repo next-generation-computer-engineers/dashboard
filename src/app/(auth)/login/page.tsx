@@ -4,15 +4,21 @@ import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authErrorMessage, useAuth } from "@/lib/auth/AuthProvider";
+import { needsOnboardingGate } from "@/lib/onboarding/gate";
 import { Button } from "@/components/ui/Button";
 
 export default function LoginPage() {
-  const { signInEmail, signInGoogle, firebaseReady } = useAuth();
+  const { signInEmail, signInGoogle, firebaseReady, member } = useAuth();
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  function destinationFor(m: typeof member) {
+    if (m && needsOnboardingGate(m)) return "/onboarding";
+    return "/dashboard";
+  }
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -20,7 +26,8 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await signInEmail(email, password);
-      router.replace("/dashboard");
+      // AuthGate also redirects; this avoids sitting on /login while member resolves.
+      router.replace(destinationFor(member));
     } catch (err) {
       setError(authErrorMessage(err));
     } finally {
@@ -33,7 +40,9 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await signInGoogle();
-      router.replace("/dashboard");
+      // member state may not have flushed yet — AuthGate handles the final route.
+      // Prefer onboarding for new invites so we don't bounce dashboard → onboarding.
+      router.replace("/onboarding");
     } catch (err) {
       setError(authErrorMessage(err));
     } finally {
