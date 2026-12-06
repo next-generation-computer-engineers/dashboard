@@ -100,7 +100,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const {
     loading: membersLoading,
     getById,
-    findByEmail,
     refresh,
     linkAuthUser,
     saveProfile,
