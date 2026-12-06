@@ -1,10 +1,5 @@
 import type { MemberOnboarding } from "@/types";
 import {
-  createDocusealSubmission,
-  getDocusealConfig,
-  isDocusealApiConfigured,
-} from "@/lib/onboarding/docuseal";
-import {
   isResendConfigured,
   sendOnboardingInviteEmail,
 } from "@/lib/onboarding/email";
@@ -73,47 +68,19 @@ export async function POST(req: Request) {
       }
     }
 
-    const { templateId, formSrc } = getDocusealConfig();
-    const sharedSigningUrl = buildSigningShareUrl({
+    const signingUrl = buildSigningShareUrl({
       email: submitterEmail,
       name: fullName,
-      baseUrl: formSrc,
+      appOrigin: body.appOrigin,
     });
     const now = new Date().toISOString();
-    let onboarding: MemberOnboarding = {
-      docusealTemplateId: String(templateId),
+    const onboarding: MemberOnboarding = {
       submitterEmail,
       sentAt: now,
       status: "sent",
-      signingUrl: sharedSigningUrl,
+      signingUrl,
       invitedByMemberId: actorId,
     };
-
-    let emailSentViaDocuseal = false;
-
-    if (isDocusealApiConfigured()) {
-      try {
-        const { submission, signingUrl } = await createDocusealSubmission({
-          email: submitterEmail,
-          name: fullName,
-          sendEmail: false, // Resend owns outbound email on free DocuSeal
-          externalId: personalEmail,
-        });
-        onboarding = {
-          ...onboarding,
-          docusealSubmissionId: submission.id,
-          signingUrl: signingUrl || sharedSigningUrl,
-          status: "sent",
-        };
-        emailSentViaDocuseal = false;
-      } catch (err) {
-        console.warn("[onboarding/invite] DocuSeal create failed", err);
-        onboarding = {
-          ...onboarding,
-          signingUrl: sharedSigningUrl,
-        };
-      }
-    }
 
     const member = buildInviteMember({
       fullName,
@@ -137,7 +104,6 @@ export async function POST(req: Request) {
     let emailSentViaResend = false;
     let emailError: string | undefined;
     const shouldEmail = body.sendEmail !== false;
-    const signingUrl = onboarding.signingUrl || sharedSigningUrl;
 
     if (shouldEmail && isResendConfigured()) {
       try {
@@ -162,9 +128,8 @@ export async function POST(req: Request) {
       payload: {
         submitterEmail,
         emailSentViaResend,
-        emailSentViaDocuseal,
         emailError: emailError ?? null,
-        docusealSubmissionId: onboarding.docusealSubmissionId ?? null,
+        signingUrl,
         notes: body.notes?.trim() || null,
       },
     });
@@ -196,7 +161,7 @@ export async function POST(req: Request) {
     return Response.json({
       ok: true,
       member,
-      emailSent: emailSentViaResend || emailSentViaDocuseal,
+      emailSent: emailSentViaResend,
       needsMailtoFallback: false,
       signingUrl,
       submitterEmail,

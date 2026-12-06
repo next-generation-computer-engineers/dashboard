@@ -83,8 +83,8 @@ export type Permission =
   | "onboarding:review"
   | "onboarding:read";
 
-/** DocuSeal / waiver tracking — written by onboarding API routes */
-export type DocusealOnboardingStatus =
+/** Waiver / onboarding tracking — written by onboarding API routes */
+export type WaiverOnboardingStatus =
   | "sent"
   | "opened"
   | "completed"
@@ -92,15 +92,25 @@ export type DocusealOnboardingStatus =
   | "expired"
   | "revoked";
 
+/** @deprecated Use WaiverOnboardingStatus */
+export type DocusealOnboardingStatus = WaiverOnboardingStatus;
+
 export interface MemberOnboarding {
-  docusealTemplateId: string;
+  /** @deprecated Legacy DocuSeal field — optional for older records */
+  docusealTemplateId?: string;
+  /** @deprecated Legacy DocuSeal field */
   docusealSubmissionId?: number;
   submitterEmail: string;
   sentAt: string;
-  status: DocusealOnboardingStatus;
+  status: WaiverOnboardingStatus;
+  /** In-app signing page URL (or legacy DocuSeal link) */
   signingUrl?: string;
   signedDocumentUrl?: string;
   signedPdfStoragePath?: string;
+  /** Typed legal name captured as e-signature */
+  typedSignature?: string;
+  waiverVersion?: string;
+  acknowledgments?: string[];
   signedAt?: string;
   reviewedAt?: string;
   reviewedByMemberId?: string;

@@ -45,9 +45,11 @@ export async function POST(req: Request) {
       member.schoolEmail;
     if (!to) throw new ApiError(400, "Member has no email");
 
-    const signingUrl =
-      member.onboarding?.signingUrl ||
-      buildSigningShareUrl({ email: to, name: member.fullName });
+    const signingUrl = buildSigningShareUrl({
+      email: to,
+      name: member.fullName,
+      appOrigin: body.appOrigin,
+    });
 
     await sendOnboardingInviteEmail({
       to,

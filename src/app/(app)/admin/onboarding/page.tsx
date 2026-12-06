@@ -192,7 +192,7 @@ export default function AdminOnboardingPage() {
       if (res.needsMailtoFallback && res.signingUrl && res.submitterEmail) {
         const subject = encodeURIComponent("CENG volunteer waiver");
         const body = encodeURIComponent(
-          `Hi,\n\nPlease sign our volunteer liability waiver:\n${res.signingUrl}\n\nThen create your account with this email and open ${window.location.origin}/onboarding.\n`
+          `Hi,\n\nWelcome to CENG!\n\n1. Create your account: ${window.location.origin}/signup\n2. Sign the waiver: ${res.signingUrl}\n3. Wait for staff approval.\n`
         );
         window.open(
           `mailto:${res.submitterEmail}?subject=${subject}&body=${body}`,
@@ -211,7 +211,7 @@ export default function AdminOnboardingPage() {
       <PageHeader
         eyebrow="Admin"
         title="Volunteer onboarding"
-        description="Invite volunteers, send the waiver, review signed forms, approve access — or revoke / delete test accounts."
+        description="Invite volunteers, they sign the in-app waiver, you review the signed copy, then approve access."
       />
 
       {flash && (
@@ -415,17 +415,25 @@ export default function AdminOnboardingPage() {
                           Document
                         </a>
                       )}
-                      {signingUrl && m.onboardingStatus !== "complete" && (
-                        <a
-                          href={signingUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex h-8 items-center gap-1 rounded-[var(--radius-sm)] px-2.5 text-xs text-secondary hover:bg-[var(--surface-hover)]"
-                        >
-                          <FileSignature className="h-3 w-3" />
-                          Form link
-                        </a>
-                      )}
+                      {signingUrl &&
+                        (m.onboardingStatus === "in_progress" ||
+                          m.onboardingStatus === "not_started") && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => {
+                              void navigator.clipboard
+                                .writeText(signingUrl)
+                                .then(() =>
+                                  setMsg("Waiver link copied to clipboard.")
+                                )
+                                .catch(() => setError("Could not copy link"));
+                            }}
+                          >
+                            <FileSignature className="h-3 w-3" />
+                            Copy waiver link
+                          </Button>
+                        )}
 
                       {canInvite &&
                         (m.onboardingStatus === "in_progress" ||

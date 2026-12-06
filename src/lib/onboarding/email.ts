@@ -37,11 +37,22 @@ export async function sendOnboardingInviteEmail(opts: {
     appOrigin: opts.appOrigin,
   });
   const first = opts.fullName.trim().split(/\s+/)[0] || "there";
+  const origin = opts.appOrigin?.replace(/\/$/, "") || "";
+  const signupUrl = origin ? `${origin}/signup` : "";
 
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.5; color: #1c1917;">
       <p>Hi ${escapeHtml(first)},</p>
-      <p>Welcome to CENG! Please sign our volunteer liability waiver:</p>
+      <p>Welcome to CENG! Please complete your volunteer liability waiver:</p>
+      <ol style="font-size: 14px; color: #57534e; padding-left: 18px;">
+        ${
+          signupUrl
+            ? `<li>Create your account with this email at <a href="${escapeAttr(signupUrl)}">${escapeHtml(signupUrl)}</a></li>`
+            : `<li>Create your CENG account with this same email</li>`
+        }
+        <li>Sign in and open the waiver form</li>
+        <li>Wait for staff approval</li>
+      </ol>
       <p style="margin: 24px 0;">
         <a href="${escapeAttr(opts.signingUrl)}"
            style="display:inline-block;background:#1e4fd6;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;">
@@ -49,14 +60,9 @@ export async function sendOnboardingInviteEmail(opts: {
         </a>
       </p>
       <p style="font-size: 14px; color: #57534e;">
-        Or open this link:<br/>
+        Or open this link after you create your account:<br/>
         <a href="${escapeAttr(opts.signingUrl)}">${escapeHtml(opts.signingUrl)}</a>
       </p>
-      ${
-        opts.appOrigin
-          ? `<p style="font-size: 14px; color: #57534e;">After you sign, create your CENG account with this same email and open <a href="${escapeAttr(opts.appOrigin + "/onboarding")}">${escapeHtml(opts.appOrigin)}/onboarding</a>.</p>`
-          : `<p style="font-size: 14px; color: #57534e;">After you sign, create your CENG account with this same email and open the onboarding page in the volunteer dashboard.</p>`
-      }
       <p>Thanks!<br/>CENG Onboarding</p>
     </div>
   `;

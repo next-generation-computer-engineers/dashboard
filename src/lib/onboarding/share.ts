@@ -1,25 +1,19 @@
 /**
- * Free-tier DocuSeal helpers — shared link + staff share templates.
- * No API key required when "Enable shared link" is on in DocuSeal.
+ * Invite / signing URL helpers for the in-app CENG waiver.
+ * Signing always happens at /onboarding/forms after the volunteer creates an account.
  */
 
-export const DOCUSEAL_SHARED_FORM_SRC =
-  process.env.NEXT_PUBLIC_DOCUSEAL_FORM_SRC?.trim() ||
-  "https://docuseal.com/d/kn2Uj5bNhsHCyx";
-
-export const DOCUSEAL_TEMPLATE_ID =
-  process.env.NEXT_PUBLIC_DOCUSEAL_TEMPLATE_ID?.trim() ||
-  process.env.DOCUSEAL_TEMPLATE_ID?.trim() ||
-  "6377250";
-
-/** Public signing URL; optional email hint for DocuSeal prefill. */
+/** Absolute URL where the volunteer signs the waiver (requires login). */
 export function buildSigningShareUrl(opts?: {
   email?: string;
   name?: string;
-  baseUrl?: string;
+  appOrigin?: string;
 }) {
-  const base = opts?.baseUrl || DOCUSEAL_SHARED_FORM_SRC;
-  const url = new URL(base);
+  const origin =
+    opts?.appOrigin?.replace(/\/$/, "") ||
+    (typeof window !== "undefined" ? window.location.origin : "");
+  if (!origin) return "/onboarding/forms";
+  const url = new URL("/onboarding/forms", origin);
   if (opts?.email?.trim()) {
     url.searchParams.set("email", opts.email.trim().toLowerCase());
   }
@@ -44,15 +38,15 @@ export function inviteShareMessage(opts: {
   const origin =
     opts.appOrigin ||
     (typeof window !== "undefined" ? window.location.origin : "");
-  const dashboardHint = origin
-    ? `\n\nAfter you sign, create your CENG account with this same email and open ${origin}/onboarding so we can finish activating you.`
-    : `\n\nAfter you sign, create your CENG account with this same email and open the onboarding page in the volunteer dashboard.`;
+  const accountHint = origin
+    ? `\n\n1. Create your CENG account with this same email at ${origin}/signup\n2. Sign in and open ${opts.signingUrl} to sign the waiver\n3. Wait for staff approval`
+    : `\n\n1. Create your CENG account with this same email\n2. Sign in and open the waiver link to sign\n3. Wait for staff approval`;
 
   return `Hi ${first},
 
-Welcome to CENG! Please sign our volunteer liability waiver here:
+Welcome to CENG! Please complete your volunteer liability waiver:
 ${opts.signingUrl}
-${dashboardHint}
+${accountHint}
 
 Thanks!
 CENG Onboarding`;

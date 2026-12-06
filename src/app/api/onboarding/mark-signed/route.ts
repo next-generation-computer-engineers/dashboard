@@ -14,8 +14,8 @@ export const runtime = "nodejs";
 
 /**
  * Mark forms as signed → needs_review.
- * - Staff (onboarding:review) can mark any member (e.g. after verifying DocuSeal).
- * - Volunteer can mark themselves after signing the shared link.
+ * - Staff (onboarding:review) can mark any member (manual override).
+ * - Prefer /api/onboarding/sign for the in-app waiver flow.
  */
 export async function POST(req: Request) {
   try {

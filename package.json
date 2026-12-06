@@ -10,7 +10,6 @@
     "seed:firestore": "tsx scripts/seed-firestore.mts"
   },
   "dependencies": {
-    "@docuseal/react": "^1.0.75",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
     "firebase": "^12.19.0",

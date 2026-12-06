@@ -8,8 +8,6 @@ import { useMembers } from "@/lib/members/MembersProvider";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Button } from "@/components/ui/Button";
 import { displayName } from "@/lib/permissions";
-import { onboardingFetch } from "@/lib/onboarding/client";
-import { buildSigningShareUrl } from "@/lib/onboarding/share";
 
 export default function OnboardingStatusPage() {
   const { member } = useAuth();
@@ -21,31 +19,9 @@ export default function OnboardingStatusPage() {
   if (!member) return null;
 
   const status = member.onboardingStatus;
-  const signingUrl =
-    member.onboarding?.signingUrl ||
-    buildSigningShareUrl({
-      email: member.onboarding?.submitterEmail || member.personalEmail,
-      name: member.fullName,
-    });
   const submitterEmail =
     member.onboarding?.submitterEmail || member.personalEmail;
-
-  async function markSigned() {
-    setBusy(true);
-    setErr("");
-    try {
-      const res = await onboardingFetch<{ message?: string }>(
-        "/api/onboarding/mark-signed",
-        { method: "POST", json: { self: true } }
-      );
-      setMsg(res.message || "Marked as signed.");
-      await refresh();
-    } catch (e) {
-      setErr(e instanceof Error ? e.message : "Could not update");
-    } finally {
-      setBusy(false);
-    }
-  }
+  const signedDoc = member.onboarding?.signedDocumentUrl;
 
   return (
     <div className="space-y-5">
@@ -57,8 +33,8 @@ export default function OnboardingStatusPage() {
           Welcome, {displayName(member).split(" ")[0]}
         </h1>
         <p className="mt-1 text-[13px] text-secondary">
-          Complete your liability waiver, then wait for staff approval before
-          using the full dashboard.
+          Sign the liability waiver, then wait for staff approval before using
+          the full dashboard.
         </p>
       </div>
 
@@ -96,39 +72,32 @@ export default function OnboardingStatusPage() {
               <p className="text-[13px] text-secondary">
                 {status === "needs_review" || status === "complete"
                   ? "Signed — waiting for staff review."
-                  : "Sign with the link emailed to you, or open the form below."}
+                  : "Read and sign the waiver in this app. A copy is saved to your volunteer file."}
               </p>
               {submitterEmail && status === "in_progress" && (
                 <p className="mt-2 flex items-center gap-1.5 text-[12px] text-tertiary">
                   <Mail className="h-3.5 w-3.5" />
-                  Check {submitterEmail}
+                  Invited as {submitterEmail}
                 </p>
               )}
               {status === "in_progress" && (
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <a
-                    href={signingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-9 items-center rounded-[var(--radius-sm)] bg-[var(--accent)] px-3.5 text-sm font-medium text-[var(--text-inverse)]"
-                  >
-                    Open signing link
-                  </a>
                   <Link href="/onboarding/forms">
-                    <Button variant="secondary" size="md">
-                      Sign in this browser
-                    </Button>
+                    <Button size="md">Sign waiver</Button>
                   </Link>
-                  <Button
-                    size="md"
-                    variant="ghost"
-                    loading={busy}
-                    onClick={() => void markSigned()}
-                  >
-                    I’ve already signed
-                  </Button>
                 </div>
               )}
+              {signedDoc &&
+                (status === "needs_review" || status === "complete") && (
+                  <a
+                    href={signedDoc}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex text-[13px] font-medium text-[var(--accent)]"
+                  >
+                    View your signed waiver
+                  </a>
+                )}
             </div>
           </li>
 
@@ -145,7 +114,7 @@ export default function OnboardingStatusPage() {
                   ? "A staff member will review your signed form and activate your account."
                   : status === "complete"
                     ? "Approved — you have full access."
-                    : "Unlocks after your forms are signed and reviewed."}
+                    : "Unlocks after your waiver is signed and reviewed."}
               </p>
               {status === "needs_review" && (
                 <Button

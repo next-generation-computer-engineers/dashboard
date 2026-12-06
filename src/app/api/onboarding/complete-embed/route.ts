@@ -8,13 +8,13 @@ import {
 export const runtime = "nodejs";
 
 /**
- * Volunteer finished DocusealForm embed — uses their ID token (no service account).
+ * Legacy completion endpoint (pre in-app waiver).
+ * Prefer POST /api/onboarding/sign for new clients.
  */
 export async function POST(req: Request) {
   try {
     const { memberId, member, idToken } = await requireLinkedMember(req);
     const body = (await req.json().catch(() => ({}))) as {
-      submissionId?: number;
       documentUrl?: string;
     };
 
@@ -32,8 +32,6 @@ export async function POST(req: Request) {
         ...(member.onboarding ?? {}),
         status: "completed",
         signedAt: now,
-        docusealSubmissionId:
-          body.submissionId ?? member.onboarding?.docusealSubmissionId,
         signedDocumentUrl:
           body.documentUrl || member.onboarding?.signedDocumentUrl,
       },
@@ -42,10 +40,7 @@ export async function POST(req: Request) {
     await writeOnboardingEvent(idToken, {
       type: "embed.completed",
       memberId,
-      payload: {
-        submissionId: body.submissionId ?? null,
-        hasDocument: Boolean(body.documentUrl),
-      },
+      payload: { hasDocument: Boolean(body.documentUrl), legacy: true },
     });
 
     return Response.json({ ok: true, onboardingStatus: "needs_review" });

@@ -12,7 +12,7 @@
  *   personalEmail, schoolEmail?, cengEmail?, cengEmailAliases?[],
  *   emails[] — lowercased union of all emails for array-contains queries
  *   authUid?, roleIds[], teamIds[], volunteerHoursUrl?, status, onboardingStatus,
- *   onboarding? { docuseal…, signingUrl, signedDocumentUrl, … }
+ *   onboarding? { signingUrl, signedDocumentUrl, typedSignature, waiverVersion, … }
  *
  * users/{uid}  (Firebase Auth uid)
  *   Thin link: memberId, email, displayName?, linkedAt, updatedAt
