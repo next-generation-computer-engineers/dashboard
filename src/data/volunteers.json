@@ -344,7 +344,9 @@
     "schoolEmail": "100035545@mvla.net",
     "yearJoined": "2026",
     "cengEmail": "karthik.y@cengclass.org",
-    "cengEmailAliases": ["karthik.yk@cengclass.org"]
+    "cengEmailAliases": [
+      "karthik.yk@cengclass.org"
+    ]
   },
   {
     "id": "v_langston_wei",
@@ -2736,6 +2738,584 @@
     "personalEmail": "zihengshi21@gmail.com",
     "schoolEmail": "100032698@mvla.net",
     "yearJoined": "2025",
+    "cengEmail": null
+  },
+  {
+    "id": "v_aarav_gupta",
+    "fullName": "Aarav Gupta",
+    "preferredName": "Aarav",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain House High School",
+    "phone": "9257844819",
+    "personalEmail": "aarav.csd@gmail.com",
+    "schoolEmail": "1077868@lammersvilleusd.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_aarav_parikh",
+    "fullName": "Aarav Parikh",
+    "preferredName": "Aarav",
+    "grade": "9",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain House High School",
+    "phone": "2093213481",
+    "personalEmail": "aaravvparikh@gmail.com",
+    "schoolEmail": "1080611@lammersvilleusd.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_aaryav_bihani",
+    "fullName": "Aaryav Bihani",
+    "preferredName": "Aaryav",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain House High School",
+    "phone": "9494058380",
+    "personalEmail": "bihaniaaryav11@gmail.com",
+    "schoolEmail": "1084219@lammersvilleusd.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_aiden_au",
+    "fullName": "Aiden Au",
+    "preferredName": "Aiden",
+    "grade": "9",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Los Altos High School",
+    "phone": "6504709864",
+    "personalEmail": "aiden.alex.au@gmail.com",
+    "schoolEmail": "100036964@mvla.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_akshat_mallina",
+    "fullName": "Akshat Mallina",
+    "preferredName": "Akshat",
+    "grade": "9",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain House High School",
+    "phone": "2099140008",
+    "personalEmail": "akshat.mallina@gmail.com",
+    "schoolEmail": "1074174@lammersvilleusd.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_amogh_jain",
+    "fullName": "Amogh Jain",
+    "preferredName": "Amogh",
+    "grade": "9",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Los Altos High School",
+    "phone": "5104807378",
+    "personalEmail": "amoghcjain@gmail.com",
+    "schoolEmail": "100036198@mvla.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_anisha_haldar",
+    "fullName": "Anisha Haldar",
+    "preferredName": "Anisha",
+    "grade": "9",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Saint Francis High School",
+    "phone": "4087028728",
+    "personalEmail": "haldar.anisha@gmail.com",
+    "schoolEmail": "anishahaldar@sfhs.com",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_ankan_shah",
+    "fullName": "Ankan Shah",
+    "preferredName": "Ankan",
+    "grade": "9",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain View High School",
+    "phone": "6508809034",
+    "personalEmail": "shah.ankan@gmail.com",
+    "schoolEmail": "100035759@mvla.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_ashwath_raghu",
+    "fullName": "Ashwath Raghu",
+    "preferredName": "Ashwath",
+    "grade": "9",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain House High School",
+    "phone": "9256992563",
+    "personalEmail": "ashwathnarayan.pr@gmail.com",
+    "schoolEmail": "1084372@lammersvilleusd.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_atharva_phadke",
+    "fullName": "Atharva Phadke",
+    "preferredName": "Atharva",
+    "grade": "11",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Washington High School",
+    "phone": "4083069635",
+    "personalEmail": "phadkeatharvas@gmail.com",
+    "schoolEmail": "athpha858@fusdk12.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_collin_talabucon",
+    "fullName": "Collin Talabucon",
+    "preferredName": "Collin",
+    "grade": "9",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain House High School",
+    "phone": "3502299572",
+    "personalEmail": "talabuconcollin@gmail.com",
+    "schoolEmail": "1073435@lammersvilleusd.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_cooper_yang",
+    "fullName": "Cooper Yang",
+    "preferredName": "Cooper",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Los Altos High School",
+    "phone": "6504711849",
+    "personalEmail": "coopernyang@gmail.com",
+    "schoolEmail": "100034576@mvla.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_dhruv_setty",
+    "fullName": "Dhruv Setty",
+    "preferredName": "Dhruv",
+    "grade": "9",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain House High School",
+    "phone": "2016889457",
+    "personalEmail": "1083409@lammersvilleusd.net",
+    "schoolEmail": null,
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_dustin_kim",
+    "fullName": "Dustin Kim",
+    "preferredName": "Dustin",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Temple City High School",
+    "phone": "6266877163",
+    "personalEmail": "dkim45185@gmail.com",
+    "schoolEmail": "dkim5042@tcusd.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_edmund_jin",
+    "fullName": "Edmund Jin",
+    "preferredName": "Edmund",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Los Altos High School",
+    "phone": "6692158010",
+    "personalEmail": "turtlesarecool56789@gmail.com",
+    "schoolEmail": "100035678@mvla.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_elrik_spear",
+    "fullName": "Elrik Spear",
+    "preferredName": "Elrik",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Los Altos High School",
+    "phone": "6508808223",
+    "personalEmail": "elrik.lu.spear@gmail.com",
+    "schoolEmail": "100035279@mvla.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_evan_sanguanruang",
+    "fullName": "Evan Sanguanruang",
+    "preferredName": "Evan",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Western Sierra Collegiate Academy",
+    "phone": "9168806534",
+    "personalEmail": "evnsang412@gmail.com",
+    "schoolEmail": "evan.sanguanruang@rafos.org",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_fede_cofino",
+    "fullName": "Fede Cofino",
+    "preferredName": "Fede",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "The Nueva School",
+    "phone": "6502846677",
+    "personalEmail": "fedecofino@gmail.com",
+    "schoolEmail": "fedcofi29@nuevaschool.org",
+    "yearJoined": null,
+    "cengEmail": null
+  },
+  {
+    "id": "v_harsha_sadhana",
+    "fullName": "Harsha Sadhana",
+    "preferredName": "Harsha",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain House High School",
+    "phone": "4083385351",
+    "personalEmail": "harshaksadhana@gmail.com",
+    "schoolEmail": "1078829@lammersvilleusd.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_ishvari_mahajan",
+    "fullName": "Ishvari Mahajan",
+    "preferredName": "Ishvari",
+    "grade": "9",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain House Highschool",
+    "phone": "4083846734",
+    "personalEmail": "ishvari.prudent@gmail.com",
+    "schoolEmail": "1079182@lammersvilleusd.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_junjie_yan",
+    "fullName": "Junjie Yan",
+    "preferredName": "Junjie",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Monta Vista High School",
+    "phone": "4082228228",
+    "personalEmail": "junjie.yan618@gmail.com",
+    "schoolEmail": "jyan117@student.fuhsd.org",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_nidish_bommakanti",
+    "fullName": "Nidish Bommakanti",
+    "preferredName": "Nidish",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain House High School",
+    "phone": "9257917782",
+    "personalEmail": "nidish.bommakanti@gmail.com",
+    "schoolEmail": "1078518@lammersvilleusd.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_owen_mei",
+    "fullName": "Owen Mei",
+    "preferredName": "Owen",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Saint Francis High School",
+    "phone": "9515342582",
+    "personalEmail": "owenmei17@gmail.com",
+    "schoolEmail": "owenmei@sfhs.com",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_patrick_jiang",
+    "fullName": "Patrick Jiang",
+    "preferredName": "Patrick",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Monta Vista High School",
+    "phone": "4083854806",
+    "personalEmail": "patrick.2.jiang@gmail.com",
+    "schoolEmail": "pjiang518@student.fuhsd.org",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_pradyun_jupalli",
+    "fullName": "Pradyun Jupalli",
+    "preferredName": "Pradyun",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain House High School",
+    "phone": null,
+    "personalEmail": "pradyun.jupalli@gmail.com",
+    "schoolEmail": "1082139@lammersvilleusd.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_praneetha_senthilkumar",
+    "fullName": "Praneetha Senthilkumar",
+    "preferredName": "Praneetha",
+    "grade": "11",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain House High School",
+    "phone": "2099143102",
+    "personalEmail": "praneetha.senthilkumar@gmail.com",
+    "schoolEmail": "1078696@lammersvilleusd.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_prateet_veyyakula",
+    "fullName": "Prateet Veyyakula",
+    "preferredName": "Prateet",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain House High School",
+    "phone": "2093990453",
+    "personalEmail": "veyyakulap@gmail.com",
+    "schoolEmail": "1070888@lammersvilleusd.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_riya_vel",
+    "fullName": "Riya Vel",
+    "preferredName": "Riya",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain House High School",
+    "phone": "4085204344",
+    "personalEmail": "riyavel28@gmail.com",
+    "schoolEmail": "1080490@lammersvilleusd.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_sahasra_bheemani",
+    "fullName": "Sahasra Bheemani",
+    "preferredName": "Sahasra",
+    "grade": "11",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain House High School",
+    "phone": "5102038267",
+    "personalEmail": "sbheemani10@gmail.com",
+    "schoolEmail": "1076815@lammersvilleusd.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_shiuan_bo_shawn_hua",
+    "fullName": "Shiuan Bo (Shawn) Hua",
+    "preferredName": "Shawn",
+    "grade": "9",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Los Gatos High School",
+    "phone": "6696398388",
+    "personalEmail": "shiuanbo2012@gmail.com",
+    "schoolEmail": "huas1120@lgsstudent.org",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_tyler_young",
+    "fullName": "Tyler Young",
+    "preferredName": "Tyler",
+    "grade": "11",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Saint Francis High School",
+    "phone": "6502379195",
+    "personalEmail": "tyleryoungmv@gmail.com",
+    "schoolEmail": "tyleryoung@sfhs.com",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_vallabh_tellamsetty",
+    "fullName": "Vallabh Tellamsetty",
+    "preferredName": "Vallabh",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain House High School",
+    "phone": "2096299657",
+    "personalEmail": "vallabhtellamsetty@gmail.com",
+    "schoolEmail": null,
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_vrushti_patel",
+    "fullName": "Vrushti Patel",
+    "preferredName": "Vrushti",
+    "grade": "9",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Mountain House High School",
+    "phone": "4244541806",
+    "personalEmail": "vrushtipatel1806@gmail.com",
+    "schoolEmail": "1082534@lammersvilleusd.net",
+    "yearJoined": "2026",
+    "cengEmail": null
+  },
+  {
+    "id": "v_zachary_ikegami",
+    "fullName": "Zachary Ikegami",
+    "preferredName": "Zachary",
+    "grade": "10",
+    "roleRaw": "Member",
+    "roleIds": [
+      "role_volunteer"
+    ],
+    "title": "Member",
+    "school": "Los Altos High School",
+    "phone": "6506805468",
+    "personalEmail": "zikegami301@gmail.com",
+    "schoolEmail": "100034725@mvla.net",
+    "yearJoined": "2026",
     "cengEmail": null
   }
 ]
